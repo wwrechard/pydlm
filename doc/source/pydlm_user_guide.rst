@@ -169,6 +169,16 @@ simple example::
   Features = [[2000], [2010], [2020], [2030]]
   Features = [[1.0, 2.0], [1.0, 3.0], [3.0, 3.0]]
 
+.. note::
+   ``pydlm`` does not normalize or standardize ``features`` automatically, and its
+   Kalman filter uses standard covariance updates rather than a square-root filter.
+   Because :class:`dynamic` initializes an isotropic prior covariance (``w * I``),
+   standardizing features that have very different scales before passing them in
+   (or setting scaled per-feature priors with :meth:`dynamic.createCovPrior`) helps
+   keep priors balanced and matrix updates well-conditioned. If you normalize
+   features externally, apply the same transformation to any future features passed
+   to ``append``, ``predict``, or ``predictN`` via ``featureDict``.
+
 
 Auto-regression
 ```````````````
