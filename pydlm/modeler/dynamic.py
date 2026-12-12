@@ -40,7 +40,20 @@ class dynamic(component):
         discount: the discount factor
         name: the name of the dynamic component
         w: the value to set the prior covariance. Default to a diagonal
-           matrix with 1e7 on the diagonal.
+           matrix with 100 on the diagonal.
+
+    Note:
+        ``dynamic`` does not normalize or standardize ``features`` automatically,
+        and PyDLM's Bayesian DLM filter (West and Harrison, 1999) uses direct
+        covariance-matrix updates rather than square-root filtering. Because
+        ``covPrior`` defaults to an isotropic diagonal matrix (``w * I``),
+        feature scaling changes both the effective prior assumptions on each
+        coefficient and numerical conditioning. Normalizing or standardizing
+        features with widely different scales before passing them to ``dynamic``
+        (or configuring per-feature priors via ``createCovPrior``) helps align
+        the effective priors and keep covariance updates well-conditioned. When
+        scaling features externally, apply the exact same transformation to any
+        new features passed to ``dlm.append``, ``dlm.predict``, or ``dlm.predictN``.
 
     Examples:
         >>>  # create a dynamic component:

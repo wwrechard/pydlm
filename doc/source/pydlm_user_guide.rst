@@ -169,6 +169,19 @@ simple example::
   Features = [[2000], [2010], [2020], [2030]]
   Features = [[1.0, 2.0], [1.0, 3.0], [3.0, 3.0]]
 
+.. note::
+   ``pydlm`` does not normalize or standardize ``features`` automatically, and
+   its Bayesian DLM filter (West and Harrison, 1999) uses direct
+   covariance-matrix updates rather than square-root filtering. Because
+   :class:`dynamic` initializes an isotropic prior covariance (``w * I``),
+   feature scaling changes both the effective prior assumptions on each feature's
+   coefficient and numerical conditioning. Standardizing features with very
+   different scales before passing them in (or setting scaled per-feature priors
+   with :meth:`dynamic.createCovPrior`) helps align the effective priors and keep
+   matrix updates well-conditioned. If you normalize features externally, apply
+   the same transformation to any future features passed to ``append``,
+   ``predict``, or ``predictN`` via ``featureDict``.
+
 
 Auto-regression
 ```````````````
