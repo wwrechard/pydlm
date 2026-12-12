@@ -1,0 +1,41 @@
+name: Tests
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  unittest:
+    name: unittest (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ['3.11', '3.12', '3.13', '3.14']
+    env:
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install pinned dependencies
+        if: matrix.python-version != '3.14'
+        run: python -m pip install -r requirements.txt . pandas coverage
+      # The pinned NumPy and Matplotlib lack 3.14 wheels. Plotting needs NumPy < 2.4.
+      - name: Install Python 3.14 dependencies
+        if: matrix.python-version == '3.14'
+        run: python -m pip install . 'numpy<2.4' pandas coverage
+      - name: Run unit tests
+        run: |
+          python -m coverage run --source=pydlm -m unittest discover -s tests
+          python -m coverage lcov
+      - name: Upload coverage to Coveralls
+        if: matrix.python-version == '3.14'
+        uses: coverallsapp/github-action@v2
+        with:
+          file: coverage.lcov
