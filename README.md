@@ -1,4 +1,4 @@
-[PyDLM](https://pydlm.github.io/)  [![wwrechard](https://circleci.com/gh/wwrechard/pydlm.svg?style=svg&cache-control=no-cache)](https://app.circleci.com/pipelines/github/wwrechard/pydlm)
+[PyDLM](https://pydlm.github.io/)  [![Tests](https://github.com/wwrechard/pydlm/actions/workflows/tests.yml/badge.svg)](https://github.com/wwrechard/pydlm/actions/workflows/tests.yml)
  [![Coverage Status](https://coveralls.io/repos/github/wwrechard/pydlm/badge.svg?branch=master&cache-control=no-cache)](https://coveralls.io/github/wwrechard/pydlm?branch=master)
 =======================================================
 
