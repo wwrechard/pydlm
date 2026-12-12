@@ -170,14 +170,17 @@ simple example::
   Features = [[1.0, 2.0], [1.0, 3.0], [3.0, 3.0]]
 
 .. note::
-   ``pydlm`` does not normalize or standardize ``features`` automatically, and its
-   Kalman filter uses standard covariance updates rather than a square-root filter.
-   Because :class:`dynamic` initializes an isotropic prior covariance (``w * I``),
-   standardizing features that have very different scales before passing them in
-   (or setting scaled per-feature priors with :meth:`dynamic.createCovPrior`) helps
-   keep priors balanced and matrix updates well-conditioned. If you normalize
-   features externally, apply the same transformation to any future features passed
-   to ``append``, ``predict``, or ``predictN`` via ``featureDict``.
+   ``pydlm`` does not normalize or standardize ``features`` automatically, and
+   its Bayesian DLM filter (West and Harrison, 1999) uses direct
+   covariance-matrix updates rather than square-root filtering. Because
+   :class:`dynamic` initializes an isotropic prior covariance (``w * I``),
+   feature scaling changes both the effective prior assumptions on each feature's
+   coefficient and numerical conditioning. Standardizing features with very
+   different scales before passing them in (or setting scaled per-feature priors
+   with :meth:`dynamic.createCovPrior`) helps align the effective priors and keep
+   matrix updates well-conditioned. If you normalize features externally, apply
+   the same transformation to any future features passed to ``append``,
+   ``predict``, or ``predictN`` via ``featureDict``.
 
 
 Auto-regression
