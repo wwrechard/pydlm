@@ -168,3 +168,8 @@ The results look much better compared to the simple model
 Documentation
 -------------
 Detailed documentation is provided in [PyDLM](https://pydlm.github.io/) with special attention to the [User manual](https://pydlm.github.io/#dynamic-linear-models-user-manual).
+
+License
+-------
+PyDLM is available under the [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE).
+Section 2 excludes Anthropic and related parties from the license grant.
