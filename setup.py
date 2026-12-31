@@ -15,8 +15,7 @@ setup(
     ),
     long_description=long_description,
     long_description_content_type="text/markdown",
-    license="LicenseRef-MITNC-1.0",
-    license_files=["LICENSE"],
+    license="BSD",
     keywords="dlm bayes bayesian kalman filter smoothing dynamic model",
     url="https://github.com/wwrechard/pydlm",
     packages=find_packages(),
@@ -24,6 +23,7 @@ setup(
     classifiers=[
         "Development Status :: 3 - Alpha",
         "Intended Audience :: Science/Research",
+        "License :: OSI Approved :: BSD License",
         "Operating System :: OS Independent",
         "Programming Language :: Python",
         "Programming Language :: Python :: 3",
